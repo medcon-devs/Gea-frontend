@@ -1,0 +1,7 @@
+<svg id="module" xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <rect id="Rectangle_160" data-name="Rectangle 160" width="56" height="56" rx="3" fill="#263a81"/>
+  <g id="Group_178" data-name="Group 178" transform="translate(12 12)">
+    <path id="Path_427" data-name="Path 427" d="M5,4A3,3,0,0,0,2,7V17a3,3,0,0,0,3,3h6V18H5a1,1,0,0,1-1-1V10H18v1h2V7a3,3,0,0,0-3-3Z" fill="#fff" fill-rule="evenodd"/>
+    <path id="Path_428" data-name="Path 428" d="M12,25a3,3,0,0,0,3,3H27a3,3,0,0,0,3-3V15a3,3,0,0,0-3-3H15a3,3,0,0,0-3,3Zm16-7v7a1,1,0,0,1-1,1H15a1,1,0,0,1-1-1V18Z" fill="#fff" fill-rule="evenodd"/>
+  </g>
+</svg>
