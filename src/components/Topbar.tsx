@@ -32,7 +32,7 @@ const TopBar = () => {
 
   return (
     <header className="bg-[#263A81] shadow-md sticky top-0 z-50">
-      <div className="w-full px-4 sm:px-8 lg:px-54">
+      <div className="w-full px-4 sm:px-8 lg:px-15">
         <div className="flex flex-wrap items-center justify-between gap-4 py-2">
 
           {/* Left: Contact Info */}
@@ -47,23 +47,9 @@ const TopBar = () => {
           {/* Right: Nav Links + Social Icons */}
           <div className="flex flex-wrap items-center justify-end gap-2 text-white text-sm">
             {/* Navigation Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {/* {navItems.map((item, idx) => (
-                <Link
-                  key={item.href + idx}
-                  href={item.href}
-                  className={`flex items-center gap-1 px-2 py-1 rounded-md text-sm transition ${pathname === item.href
-                      ? "bg-white bg-opacity-20 text-white font-medium"
-                      : "hover:bg-white hover:bg-opacity-10"
-                    }`}
-                >
-                  
-                  <span>{item.label}</span>
-                  {item.icon && <span className="text-base">{item.icon}</span>}
-                </Link>
-              ))} */}
+            {/* <div className="flex flex-wrap gap-2">
               <NavbarSearch></NavbarSearch>
-            </div>
+            </div> */}
 
             {/* Social Icons */}
             <div className="flex items-center space-x-2 ml-2">

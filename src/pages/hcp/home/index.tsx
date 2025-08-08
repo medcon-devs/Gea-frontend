@@ -224,7 +224,7 @@ export default function HomePage() {
 
         {/* into part */}
         <div
-          className="w-full flex items-start justify-between  flex flex-col sm:flex-row w-full px-4 sm:px-8 lg:px-54 bg-[#E0E6ED]"
+          className="w-full flex items-start justify-between  flex flex-col sm:flex-row w-full px-4 sm:px-8 lg:px-54 bg-[#E0E6ED] mt-2"
         >
           {/* Left Side */}
           <div className="max-w-md mt-30 mb-10">

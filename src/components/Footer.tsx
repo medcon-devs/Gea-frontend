@@ -79,7 +79,7 @@ const Footer = () => {
     placeholder="Email address"
     className="px-4 py-2 bg-white text-black rounded w-full mb-3"
   />
-  <button className="bg-[#1D99D7] text-white px-4 py-2 text-sm hover:opacity-90 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 rounded cursor-pointer">
+  <button className="bg-[#02778B] text-white px-4 py-2 text-sm hover:opacity-90 w-full sm:w-1/2 md:w-1/2 lg:w-1/2 rounded cursor-pointer text-[#FFFFFF]">
     Submit
   </button>
 

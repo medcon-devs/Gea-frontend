@@ -10,11 +10,9 @@ const Header = () => {
   const router = useRouter();
 
   const navItems = [
-    { label: 'Podcast', href: '/hcp/podcast' },
-    { label: 'Courses', href: '/hcp/courses' },
-    { label: 'News', href: '/hcp/news' },
-    { label: 'Events', href: '/hcp/events' },
-    { label: 'Spotlight', href: '/hcp/spotlight' },
+    { label: 'home', href: '/hcp/home/', icon: '/images/header/home-icon.svg', activeIcon: '/images/header/home-icon-active.svg' },
+    { label: 'Podcast', href: '/hcp/podcast/', icon: '/images/header/reel-icon.svg', activeIcon: '/images/header/reel-icon-active.svg' },
+    { label: 'notification', href: '/hcp/courses/', icon: '/images/header/bell-icon.svg', activeIcon: '/images/header/bell-icon-active.svg' },
   ];
 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
@@ -63,38 +61,57 @@ const Header = () => {
 
   return (
     <header className="bg-white shadow-md sticky top-0 z-50">
-      <div className="w-full px-4 sm:px-8 lg:px-54">
-        <div className="flex justify-between items-center py-4">
+      <div className="w-full px-4 sm:px-8 lg:px-15">
+        <div className="flex  items-center ">
           <Link href="/hcp/home">
-            <img src="/images/logo.png" alt="HCP Logo" className="h-10 w-auto" />
+            <img src="/images/logo.png" alt="HCP Logo" className="h-21 w-auto" />
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-6">
-            {navItems.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => handleNavClick(item.href)}
-                className={`text-gray-700 hover:text-blue-600 bg-transparent border-none p-0 cursor-pointer ${pathname === item.href ? 'font-semibold' : ''
-                  }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="hidden md:flex items-center justify-between w-full ml-20">
+            {/* Left Section - Navigation Icons (including profile) */}
+            <div className="flex items-center space-x-32">
+              {navItems.map((item) => {
 
-            {token ? (
+                return (
+                  <button
+                    key={item.href}
+                    onClick={() => handleNavClick(item.href)}
+                    className={`flex flex-col items-center justify-center p-2 rounded-md transition-colors duration-200 cursor-pointer
+          ${pathname === item.href ? 'bg-blue-100 text-blue-600' : 'text-gray-500'}
+          hover:bg-blue-50`}
+                  >
+                    <img
+                      src={pathname === item.href ? item.activeIcon : item.icon}
+                      alt={item.label}
+                      className={`w-6 h-6 ${pathname === item.href ? 'filter-blue' : ''}`}
+                    />
+                  </button>
+                );
+              })}
+
+              {/* Profile Icon with dropdown (if logged in) */}
               <div className="relative" ref={desktopDropdownRef}>
                 <button
-                  onClick={() => setIsDesktopDropdownOpen(!isDesktopDropdownOpen)}
-                  className="p-2 rounded hover:bg-gray-100"
+                  onClick={() => {
+                    if (token) {
+                      setIsDesktopDropdownOpen(!isDesktopDropdownOpen);
+                    } else {
+                      router.push('/hcp/login');
+                    }
+                  }}
+                  className={`flex flex-col items-center justify-center p-2 rounded-md transition-colors duration-200 cursor-pointer 
+          ${pathname === '/hcp/account' ? 'bg-blue-100 text-blue-600' : 'text-gray-500'} 
+          hover:bg-blue-50`}
                 >
                   <img
-                    src="/images/hambr-icon.png"
-                    alt="Menu"
-                    className="w-6 h-6"
+                    src={pathname === '/hcp/account/' ? "/images/header/profile-icon-active.svg" : "/images/header/profile-icon.svg"}
+                    alt="Profile"
+                    className={`w-6 h-6 ${pathname === '/hcp/account' ? 'filter-blue' : ''}`}
                   />
                 </button>
-                {isDesktopDropdownOpen && (
+
+                {token && isDesktopDropdownOpen && (
                   <div className="absolute right-0 mt-2 w-40 bg-white border rounded-md shadow-md z-50">
                     <Link
                       href="/hcp/account"
@@ -111,28 +128,32 @@ const Header = () => {
                   </div>
                 )}
               </div>
-            ) : (
-              <>
-                <Link href="/hcp/signup" className="text-gray-700 hover:text-blue-600">
+            </div>
+
+            {/* Right Section - Auth Buttons */}
+            {!token && (
+              <div className="flex items-center space-x-3">
+                <Link href="/hcp/signup">
                   <button
-                    className="w-full sm:w-fit bg-[#263A81] text-white  text-xs sm:text-sm px-4 py-2 rounded-3xl border-2 border-blue-800 hover:bg-blue-700 transition whitespace-nowrap cursor-pointer"
+                    className="bg-[#01778B] text-white text-xs sm:text-sm px-4 py-2 rounded-3xl border-2 border-blue-800 hover:bg-blue-700 transition whitespace-nowrap cursor-pointer"
                     style={{ fontFamily: 'Arial, sans-serif' }}
                   >
-
                     Register
                   </button>
                 </Link>
-                <Link href="/hcp/login" className="text-gray-700 hover:text-blue-600">
+                <Link href="/hcp/login">
                   <button
-                    className="w-full sm:w-fit bg-[#E0E6ED] text-[#263A81]  text-xs sm:text-sm px-4 py-2 rounded-3xl border-2 border-[#E0E6ED] hover:bg-blue-700 transition whitespace-nowrap cursor-pointer"
+                    className="bg-[#E0E6ED] text-[#263A81] text-xs sm:text-sm px-4 py-2 rounded-3xl border-2 border-[#E0E6ED] hover:bg-blue-700 transition whitespace-nowrap cursor-pointer"
                     style={{ fontFamily: 'Arial, sans-serif' }}
                   >
                     Login
                   </button>
                 </Link>
-              </>
+              </div>
             )}
           </div>
+
+
 
           {/* Mobile Hamburger */}
           <button
@@ -174,8 +195,8 @@ const Header = () => {
                   setIsMobileOpen(false);
                 }}
                 className={`block w-full text-left px-3 py-2 rounded-md transition ${pathname === item.href
-                    ? 'bg-blue-100 text-blue-700 font-medium'
-                    : 'hover:bg-gray-100 text-gray-700'
+                  ? 'bg-blue-100 text-blue-700 font-medium'
+                  : 'hover:bg-gray-100 text-gray-700'
                   }`}
               >
                 {item.label}
