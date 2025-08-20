@@ -1,49 +1,65 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Container from '@mui/material/Container';
+import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
+import Menu from '@mui/material/Menu';
+import MenuItem from '@mui/material/MenuItem';
+import Drawer from '@mui/material/Drawer';
+import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
+import ListItemButton from '@mui/material/ListItemButton';
+import ListItemText from '@mui/material/ListItemText';
+import Divider from '@mui/material/Divider';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+// import { Theme } from '@mui/material/styles';
+import MenuIcon from '@mui/icons-material/Menu';
+
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { appColor } from '@/constant/colors';
+import { Grid } from '@mui/material';
+import MyDreawer from './Drawer';
 const Header = () => {
   const [token, setToken] = useState<string | null>(null);
-  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
+
+  // const pathname = usePathname();
+  const path = usePathname() ?? ''; 
   const router = useRouter();
+  const theme = useTheme();
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
 
-  const navItems = [
-    { label: 'Podcast', href: '/hcp/podcast' },
-    { label: 'Courses', href: '/hcp/courses' },
-    { label: 'News', href: '/hcp/news' },
-    { label: 'Events', href: '/hcp/events' },
-    { label: 'Spotlight', href: '/hcp/spotlight' },
-  ];
-
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isDesktopDropdownOpen, setIsDesktopDropdownOpen] = useState(false);
-  const desktopDropdownRef = useRef<HTMLDivElement>(null);
+  const navItems = useMemo(
+    () => [
+      { label: 'home', href: '/hcp/home', icon: '/icons/home.svg' },
+      { label: 'podcast', href: '/hcp/mythbusters', icon: '/icons/podcast.svg' },
+      { label: 'notification', href: '/hcp/notification', icon: '/icons/notification.svg' },
+      { label: 'user', href: '/hcp/user', icon: '/icons/user.svg' },
+    ],
+    []
+  );
 
   useEffect(() => {
-    const savedToken = localStorage.getItem('token');
+    const savedToken = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
     setToken(savedToken);
   }, []);
 
-  // Close dropdowns on outside click
+  // Close menus on route change
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        desktopDropdownRef.current &&
-        !desktopDropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsDesktopDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  useEffect(() => {
-    setIsMobileOpen(false);
-    setIsDesktopDropdownOpen(false);
-  }, [pathname]);
+    setMobileOpen(false);
+    setMenuAnchor(null);
+    console.log("path", path)
+  }, [path]);
 
   const handleNavClick = (href: string) => {
     if (token) {
@@ -54,7 +70,6 @@ const Header = () => {
   };
 
   const handleLogout = () => {
-    console.log('Logging out...');
     localStorage.removeItem('token');
     localStorage.removeItem('user');
     setToken(null);
@@ -62,157 +77,174 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-white shadow-md sticky top-0 z-50">
-      <div className="w-full px-4 sm:px-8 lg:px-54">
-        <div className="flex justify-between items-center py-4">
-          <Link href="/hcp/home">
-            <img src="/images/logo.png" alt="HCP Logo" className="h-10 w-auto" />
-          </Link>
+    <AppBar position="sticky" color="inherit" elevation={2} sx={{ pt: 0.1 }}>
+      {/* <Grid container sx={{ backgroundColor: "Red", padding: "0px 30px" }} > */}
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-6">
-            {navItems.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => handleNavClick(item.href)}
-                className={`text-gray-700 hover:text-blue-600 bg-transparent border-none p-0 cursor-pointer ${pathname === item.href ? 'font-semibold' : ''
-                  }`}
-              >
-                {item.label}
-              </button>
-            ))}
 
-            {token ? (
-              <div className="relative" ref={desktopDropdownRef}>
-                <button
-                  onClick={() => setIsDesktopDropdownOpen(!isDesktopDropdownOpen)}
-                  className="p-2 rounded hover:bg-gray-100"
-                >
-                  <img
-                    src="/images/hambr-icon.png"
-                    alt="Menu"
-                    className="w-6 h-6"
-                  />
-                </button>
-                {isDesktopDropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-40 bg-white border rounded-md shadow-md z-50">
-                    <Link
-                      href="/hcp/account"
-                      className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                    >
-                      My Profile
-                    </Link>
-                    <button
-                      onClick={handleLogout}
-                      className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                    >
-                      Sign Out
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <>
-                <Link href="/hcp/signup" className="text-gray-700 hover:text-blue-600">
-                  <button
-                    className="w-full sm:w-fit bg-[#263A81] text-white  text-xs sm:text-sm px-4 py-2 rounded-3xl border-2 border-blue-800 hover:bg-blue-700 transition whitespace-nowrap cursor-pointer"
-                    style={{ fontFamily: 'Arial, sans-serif' }}
-                  >
+      {/* <Toolbar disableGutters sx={{ gap: 1 }}> */}
+      {/* Logo */}
 
-                    Register
-                  </button>
-                </Link>
-                <Link href="/hcp/login" className="text-gray-700 hover:text-blue-600">
-                  <button
-                    className="w-full sm:w-fit bg-[#E0E6ED] text-[#263A81]  text-xs sm:text-sm px-4 py-2 rounded-3xl border-2 border-[#E0E6ED] hover:bg-blue-700 transition whitespace-nowrap cursor-pointer"
-                    style={{ fontFamily: 'Arial, sans-serif' }}
-                  >
-                    Login
-                  </button>
-                </Link>
-              </>
-            )}
-          </div>
 
-          {/* Mobile Hamburger */}
-          <button
-            onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="md:hidden text-gray-700 focus:outline-none z-50"
+      {/* <Box sx={{ flexGrow: 1,backgroundColor:"green", height:10 }} /> */}
+
+      {/* Desktop Nav */}
+      {/* {isDesktop ? ( */}
+      <Grid container sx={{ padding: { xs: "0px 10px", md: "0px 30px", sm: "0px 30px" } }} >
+        <Grid
+          width={240}
+          display={{ md: "block", sm: "none", xs: "none" }}
+        // size={{ md: 2, sm: 0 }} display={{ md: 'block', sm: "none", xs: "none" }} 
+        >
+          <Box component={Link} href="/hcp/home" sx={{ display: "flex", padding: "10px 20px", alignItems: 'center', backgroundColor: appColor.primary }}>
+            <Box
+              component="img"
+              src="/images/logo-white.png"
+              alt="HCP Logo"
+              sx={{ height: 35, width: 'auto', marginX: "auto" }}
+            />
+          </Box>
+        </Grid>
+
+        <Grid display={{ md: "none" }}
+          width={60}
+        // size={{ md: 0, sm: 1, xs: 1 }}
+        >
+          <IconButton sx={{ mt: 1 }} onClick={() => setMobileOpen(v => !v)} edge="end" aria-label="menu">
+            <MenuIcon />
+          </IconButton>
+          <Drawer open={mobileOpen} onClose={() => setMobileOpen(false)} anchor="left"  PaperProps={{ sx: { width: "90%",maxWidth:300, bgcolor: '#fff', boxShadow: 'none' } }}>
+            <MyDreawer onNavigate={(href) => { router.push(href); }} onClose={() => setMobileOpen(false)}     sx={{ height: 'auto', m: 0, }}/>
+          </Drawer>
+          {/* <Drawer
+            anchor="åleft"
+            open={mobileOpen}
+            onClose={() => setMobileOpen(false)}
+            PaperProps={{ sx: { pt: 2 } }}
+            sx={{ width: "70%" }}
+
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d={
-                  isMobileOpen
-                    ? 'M6 18L18 6M6 6l12 12'
-                    : 'M4 6h16M4 12h16M4 18h16'
-                }
-              />
-            </svg>
-          </button>
-        </div>
+           
+          </Drawer> */}
+        </Grid>
+        <Grid display={"flex"}
+          flex={1}
+          //  size={{ md: 10, sm: 11, xs: 11 }} 
+          sx={{ alignContent: 'end' }}>
+          <Box sx={{ display: 'flex', width: { md: "70%", sm: "70%", xs: "100%" }, alignItems: 'flex-end', alignContent: "center", justifyContent: "space-around", }}>
+            {navItems.map(item => {
+              // const active = pathname.replace(/[^a-zA-Z]$/, '') === item.href;
+              const active = path.includes(item.href);
+              return (
+                <Box
+                key={item.href} 
+                sx={{ textAlign: "center", display: "flex", flexDirection: "column", alignContent: "space-between" }}>
+                  <IconButton
+                    key={item.href}
+                    onClick={() => handleNavClick(item.href)}
+                    aria-label={item.label}
+                    size="small"
 
-        {/* Mobile Menu */}
-        {isMobileOpen && (
-          <div className="md:hidden absolute w-full left-0 bg-white shadow-lg z-40 px-4 pb-4 pt-2 space-y-2">
-            {navItems.map((item) => (
-              <button
-                key={item.href}
-                onClick={() => {
-                  if (!token) {
-                    router.push('/hcp/login');
-                  } else {
-                    router.push(item.href);
-                  }
-                  setIsMobileOpen(false);
-                }}
-                className={`block w-full text-left px-3 py-2 rounded-md transition ${pathname === item.href
-                    ? 'bg-blue-100 text-blue-700 font-medium'
-                    : 'hover:bg-gray-100 text-gray-700'
-                  }`}
-              >
-                {item.label}
-              </button>
-            ))}
+                    sx={{
+                      borderRadius: 2,
+                      // bgcolor: active ? 'primary.light' : 'transparent',
+                      '&:hover': { bgcolor: active ? 'action.hover' : 'action.hover' }
+                    }}
+                  >
+                    <Box
+                      component="img"
+                      src={item.icon}
+                      alt={item.label}
+                      mb={1}
+                      sx={{
+                        width: { md: 25, sm: 25, xs: 20 },
+                        height: { md: 25, sm: 25, xs: 20 },
+                        filter: active ? appColor.primeryFilter : appColor.grayFilter,
+                        '&:hover': {
+                          filter:
+                            appColor.primeryFilter,
+                        },
+                      }}
+                    />
+
+                  </IconButton>
+                  {active ? <Box bottom={0} height={5} maxWidth={"100px"} width={"12vw"} sx={{ backgroundColor: appColor.secondery, borderTopRightRadius: "8px", borderTopLeftRadius: "8px" }}></Box> : <Box maxWidth={"100px"} width={"10vw"}> </Box>}
+                </Box>
+              );
+            })}
+
+
+          </Box>
+          <Box flex={1} display={{ sm: "block", xs: "none", md: "block" }} alignItems={"center"} alignContent={"center"} textAlign={"end"}>
+
+
             {token ? (
               <>
-                <Link
-                  href="/hcp/account"
-                  onClick={() => setIsMobileOpen(false)}
-                  className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  My Profile
-                </Link>
-                <button
-                  onClick={() => {
-                    handleLogout();
-                    setIsMobileOpen(false);
-                  }}
-                  className="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
-                >
-                  Sign Out
-                </button>
+                <Button onClick={handleLogout} style={{ backgroundColor: appColor.secondery, borderRadius: "20px", color: "#fff", padding: "10px 20px" }}>
+                  Log out
+                </Button>
+                {/* <IconButton
+                      onClick={e => setMenuAnchor(e.currentTarget)}
+                      aria-label="account menu"
+                      size="small"
+                    >
+                      <AccountCircleIcon />
+                    </IconButton>
+                    <Menu
+                      anchorEl={menuAnchor}
+                      open={Boolean(menuAnchor)}
+                      onClose={() => setMenuAnchor(null)}
+                      anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+                      transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+                    >
+                      <MenuItem component={Link} href="/hcp/account" onClick={() => setMenuAnchor(null)}>
+                        My Profile
+                      </MenuItem>
+                      <MenuItem
+                        onClick={() => {
+                          setMenuAnchor(null);
+                          handleLogout();
+                        }}
+                      >
+                        Sign Out
+                      </MenuItem>
+                    </Menu> */}
               </>
             ) : (
-              <Link
-                href="/hcp/login"
-                onClick={() => setIsMobileOpen(false)}
-                className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
-              >
-                Login
-              </Link>
+              <>
+                <Button
+                  component={Link}
+                  href="/hcp/signup"
+                  variant="contained"
+                  sx={{ bgcolor: appColor.secondery, borderRadius: 999, mr: 1 }}
+                >
+                  Register
+                </Button>
+                <Button
+                  component={Link}
+                  href="/hcp/login"
+                  variant="outlined"
+                  sx={{ borderRadius: 999, bgcolor: "#E0E6ED", borderColor: "transparent", color: appColor.primary }}
+                >
+                  Login
+                </Button>
+              </>
             )}
-          </div>
-        )}
-      </div>
-    </header>
+          </Box>
+        </Grid>
+      </Grid>
+
+      {/* ) : (
+        // Mobile Hamburger
+        <IconButton onClick={() => setMobileOpen(v => !v)} edge="end" aria-label="menu">
+          {mobileOpen ? <CloseIcon /> : <MenuIcon />}
+        </IconButton>
+      )} */}
+      {/* </Toolbar> */}
+      {/* </Grid> */}
+
+      {/* Mobile Drawer */}
+
+    </AppBar>
   );
 };
 

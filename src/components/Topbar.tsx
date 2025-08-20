@@ -1,92 +1,144 @@
 'use client';
 
-import { useState, useRef, useEffect } from "react";
 import Link from 'next/link';
-import { usePathname } from "next/navigation";
-import {
-  FaSearch,
-  FaFacebookF,
-  FaInstagram,
-  FaTiktok,
-  FaLinkedinIn,
-} from "react-icons/fa";
-import NavbarSearch from "./NavbarSearch";
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import MuiLink from '@mui/material/Link';
+import IconButton from '@mui/material/IconButton';
+import SvgIcon, { SvgIconProps } from '@mui/material/SvgIcon';
 
+// MUI icons
+import FacebookIcon from '@mui/icons-material/Facebook';
+import InstagramIcon from '@mui/icons-material/Instagram';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
 
-const TopBar = () => {
-  const pathname = usePathname(); const navItems = [
-    { label: "Search", href: "", icon: <FaSearch /> },
-  ];
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+// Your search component (kept as-is)
+import NavbarSearch from './NavbarSearch';
+import { appColor } from '@/constant/colors';
+import { Grid } from '@mui/material';
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
+// Minimal TikTok icon using SvgIcon
+function TikTokIcon(props: SvgIconProps) {
+  // Simple TikTok glyph; adjust viewBox/path if you prefer another style
   return (
-    <header className="bg-[#263A81] shadow-md sticky top-0 z-50">
-      <div className="w-full px-4 sm:px-8 lg:px-54">
-        <div className="flex flex-wrap items-center justify-between gap-4 py-2">
-
-          {/* Left: Contact Info */}
-          <div className="flex flex-wrap items-center text-white text-sm gap-2">
-            <span>+971 77777</span>
-            <span>|</span>
-            <a href="mailto:info@gea-cme.com" className="hover:underline">
-              info@gea-cme.com
-            </a>
-          </div>
-
-          {/* Right: Nav Links + Social Icons */}
-          <div className="flex flex-wrap items-center justify-end gap-2 text-white text-sm">
-            {/* Navigation Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {/* {navItems.map((item, idx) => (
-                <Link
-                  key={item.href + idx}
-                  href={item.href}
-                  className={`flex items-center gap-1 px-2 py-1 rounded-md text-sm transition ${pathname === item.href
-                      ? "bg-white bg-opacity-20 text-white font-medium"
-                      : "hover:bg-white hover:bg-opacity-10"
-                    }`}
-                >
-                  
-                  <span>{item.label}</span>
-                  {item.icon && <span className="text-base">{item.icon}</span>}
-                </Link>
-              ))} */}
-              <NavbarSearch></NavbarSearch>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex items-center space-x-2 ml-2">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer">
-                <FaFacebookF className="hover:text-blue-400 transition" />
-              </a>
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
-                <FaInstagram className="hover:text-pink-400 transition" />
-              </a>
-              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">
-                <FaTiktok className="hover:text-gray-300 transition" />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">
-                <FaLinkedinIn className="hover:text-blue-300 transition" />
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </header>
-
+    <SvgIcon {...props} viewBox="0 0 24 24">
+      <path d="M21 8.5a6.8 6.8 0 0 1-4.3-1.6v6.37a6.27 6.27 0 1 1-5.9-6.26c.33 0 .65.03.96.08v2.75a3.56 3.56 0 1 0 2.53 3.4V2h2.2c.28 1.05.9 1.99 1.77 2.66A4.6 4.6 0 0 0 21 5.35v3.15Z" />
+    </SvgIcon>
   );
-};
+}
 
-export default TopBar;
+export default function TopBar() {
+  return (
+    <AppBar
+      position="sticky"
+      elevation={2}
+      sx={{
+        bgcolor: appColor.primary,
+        color: '#fff',
+        top: 0,
+        zIndex: theme => theme.zIndex.appBar,
+      }}
+    >
+      <Grid container display={"flex"}  sx={{ padding:{xs:"0px 10px",md:"0px 30px",sm:"0px 30px" } }}>
+        {/* <Toolbar
+          disableGutters
+          sx={{
+            py: 0.5,
+            gap: 2,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+          }}
+        > */}
+          {/* Left: Contact Info */}
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
+            <Typography variant="body2" component="span">+971 77777</Typography>
+            <Typography variant="body2" component="span" sx={{ opacity: 0.7 }}>|</Typography>
+            <MuiLink
+              component="a"
+              href="mailto:info@gea-cme.com"
+              underline="hover"
+              color="inherit"
+              variant="body2"
+              sx={{ '&:hover': { opacity: 0.9 } }}
+            >
+              info@gea-cme.com
+            </MuiLink>
+          </Box>
+
+          {/* Right: Search + Socials */}
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.5,
+              flexWrap: 'wrap',
+              ml: 'auto',
+            }}
+          >
+          
+            
+            {/* Social Icons */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              <IconButton
+                component="a"
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="small"
+                color="inherit"
+                aria-label="Facebook"
+                sx={{ '&:hover': { color: 'primary.light' } }}
+              >
+                <FacebookIcon fontSize="small" />
+              </IconButton>
+
+              <IconButton
+                component="a"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="small"
+                color="inherit"
+                aria-label="Instagram"
+                sx={{ '&:hover': { color: 'secondary.light' } }}
+              >
+                <InstagramIcon fontSize="small" />
+              </IconButton>
+
+              <IconButton
+                component="a"
+                href="https://tiktok.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="small"
+                color="inherit"
+                aria-label="TikTok"
+                sx={{ '&:hover': { opacity: 0.85 } }}
+              >
+                <TikTokIcon fontSize="small" />
+              </IconButton>
+
+              <IconButton
+                component="a"
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                size="small"
+                color="inherit"
+                aria-label="LinkedIn"
+                sx={{ '&:hover': { color: 'primary.light' } }}
+              >
+                <LinkedInIcon fontSize="small" />
+              </IconButton>
+            </Box>
+          </Box>
+        {/* </Toolbar> */}
+      </Grid>
+    </AppBar>
+  );
+}

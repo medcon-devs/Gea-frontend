@@ -9,4 +9,4 @@ export const countries = [
   "Singapore", "South Africa", "South Korea", "Spain", "Sri Lanka",
   "Sweden", "Switzerland", "Syria", "Thailand", "Turkey", "UAE",
   "UK", "USA", "Vietnam", "Yemen", "Zimbabwe"
-];
+]; 
