@@ -387,7 +387,7 @@ export default function CoursePodcastPage() {
                     >
                       <CardActionArea
                         component="div"
-                        onClick={() => router.push(`/hcp/mythbusters/details/${ep.id}`)}
+                        onClick={() => router.push(`/hcp/mythbusters/details/?id=${ep.id}`)}
                         sx={{ alignSelf: 'stretch' }}
                       >
                         <CardMedia

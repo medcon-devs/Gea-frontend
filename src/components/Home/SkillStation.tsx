@@ -78,7 +78,7 @@ function CourseCard({ course }: { course: Course }) {
         }}
       >
         <CardActionArea onClick={() => {
-          router.push(`/hcp/skillstation/details/${course.id}`);
+          router.push(`/hcp/skillstation/details/?id=${course.id}`);
         }}>
           <CardMedia
             component="img"
@@ -109,7 +109,7 @@ function CourseCard({ course }: { course: Course }) {
                 size="small"
                 variant="contained"
                 onClick={() => {
-                  router.push(`/hcp/skillstation/details/${course.id}`);
+                  router.push(`/hcp/skillstation/details/?id=${course.id}`);
                 }}
                 sx={{ borderRadius: 1.5, bgcolor: appColor.secondery, flex: 1, textTransform: "none" }}
               >
@@ -119,7 +119,7 @@ function CourseCard({ course }: { course: Course }) {
                 size="small"
                 variant="outlined"
                 onClick={() => {
-                  router.push(`/hcp/skillstation/details/${course.id}`);
+                  router.push(`/hcp/skillstation/details/?id=${course.id}`);
                 }}
                 sx={{ flex: 1, borderRadius: 1.5, bgcolor: "#C4C4C4", color: appColor.secondery, textTransform: "none", border: "none" }}
               >

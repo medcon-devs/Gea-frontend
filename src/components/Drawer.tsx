@@ -37,7 +37,7 @@ export default function MyDreawer({ onNavigate, onClose, sx }: MyDreawerProps) {
     const navItems = [
         { label: 'Mythbusters', icon: '/icons/drawer/my_thbusters.svg', href: '/hcp/mythbusters' },
         { label: 'SkillStation', icon: '/icons/drawer/skill_station.svg', href: '/hcp/skillstation' },
-        { label: 'GEA Radar', icon: '/icons/drawer/gea_radar.svg', href: '/radar' },
+        { label: 'GEA Radar', icon: '/icons/drawer/gea_radar.svg', href: '/hcp/radar' },
         { label: 'GEA Live', icon: '/icons/drawer/gea_live.svg', href: '/live' },
         { label: 'Insight Bites', icon: '/icons/drawer/insight_bites.svg', href: '/insight-bites' },
         { label: 'About us', icon: '/icons/drawer/about_us.svg', href: '/about' },

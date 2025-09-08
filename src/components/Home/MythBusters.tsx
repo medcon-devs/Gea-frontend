@@ -270,8 +270,11 @@ function VideoOrImageCard({
         transition: 'transform .2s ease',
       }}
     >
-      <NextLink href={`/hcp/mythbusters/details/${item.id}/`} style={{ display: 'block' }}>
-      <CardActionArea  component={item.href ? 'a' : 'div'}>
+      <NextLink href={`/hcp/mythbusters/details/?id=${item.id}/`} style={{ display: 'block' }}>
+      <CardActionArea  
+      component={'div'}
+      // component={item.href ? 'a' : 'div'}
+      >
         {media}
       </CardActionArea>
       </NextLink>

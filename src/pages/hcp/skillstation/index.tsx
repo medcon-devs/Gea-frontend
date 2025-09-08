@@ -108,7 +108,7 @@ export default function HomePage() {
   }, []);
 
   const handleCardClick = (id: number) => {
-    if (token) router.push(`/hcp/skillstation/details/${id}`);
+    if (token) router.push(`/hcp/skillstation/details/?id=${id}`);
     else router.push('/hcp/login');
   };
 

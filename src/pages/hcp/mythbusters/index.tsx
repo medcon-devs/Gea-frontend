@@ -110,7 +110,7 @@ export default function HomePage() {
   }, []);
 
   const handleCardClick = (id: number) => {
-    if (token) router.push(`/hcp/mythbusters/details/${id}`);
+    if (token) router.push(`/hcp/mythbusters/details/?id=${id}`);
     else router.push('/hcp/login');
   };
 

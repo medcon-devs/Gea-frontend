@@ -33,7 +33,7 @@ const Header = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuAnchor, setMenuAnchor] = useState<null | HTMLElement>(null);
 
-  // const pathname = usePathname();
+  const pathname = usePathname();
   const path = usePathname() ?? ''; 
   const router = useRouter();
   const theme = useTheme();
@@ -41,10 +41,10 @@ const Header = () => {
 
   const navItems = useMemo(
     () => [
-      { label: 'home', href: '/hcp/home', icon: '/icons/home.svg' },
-      { label: 'podcast', href: '/hcp/mythbusters', icon: '/icons/podcast.svg' },
-      { label: 'notification', href: '/hcp/notification', icon: '/icons/notification.svg' },
-      { label: 'user', href: '/hcp/user', icon: '/icons/user.svg' },
+      { label: 'home', href: '/hcp/home/', icon: '/icons/home.svg' },
+      { label: 'podcast', href: '/hcp/reels/', icon: '/icons/podcast.svg' },
+      { label: 'notification', href: '/hcp/notification/', icon: '/icons/notification.svg' },
+      { label: 'user', href: '/hcp/user/', icon: '/icons/user.svg' },
     ],
     []
   );
@@ -65,9 +65,10 @@ const Header = () => {
     if (token) {
       router.push(href);
     } else {
-      router.push('/hcp/login');
+      router.push('/hcp/login/');
     }
   };
+  const norm = (s: string) => s.replace(/\/+$/, '');
 
   const handleLogout = () => {
     localStorage.removeItem('token');
@@ -133,7 +134,8 @@ const Header = () => {
           <Box sx={{ display: 'flex', width: { md: "70%", sm: "70%", xs: "100%" }, alignItems: 'flex-end', alignContent: "center", justifyContent: "space-around", }}>
             {navItems.map(item => {
               // const active = pathname.replace(/[^a-zA-Z]$/, '') === item.href;
-              const active = path.includes(item.href);
+              // const active = path.includes(item.href);
+              const active = norm(path).startsWith(norm(item.href));
               return (
                 <Box
                 key={item.href} 

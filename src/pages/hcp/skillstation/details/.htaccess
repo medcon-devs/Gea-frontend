@@ -1,0 +1,11 @@
+# Serve the placeholder page for any /hcp/skillstation/details/<anything>
+Options -MultiViews
+RewriteEngine On
+
+# If the exact file/folder exists, serve it
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Otherwise send to the exported [id] page
+RewriteRule ^[^/]+/?$ [id]/index.html [L]

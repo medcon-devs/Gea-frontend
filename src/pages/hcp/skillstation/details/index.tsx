@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -101,8 +101,8 @@ const goals = [
 ];
 
 export default function CourseDetails() {
-  const params = useParams();
-  const id = params?.id;
+   const searchParams = useSearchParams();
+  const id = searchParams.get('id');
 
   const [startCourse, setStartCourse] = useState(false); // set to false if you want the hero first
   const [selectedModuleIndex, setSelectedModuleIndex] = useState(0);
@@ -180,7 +180,7 @@ export default function CourseDetails() {
                           justifyItems:"center"
                         }}
                       >
-                        <Image src="/icons/module.svg" alt="module"  width={25} height={25} />
+                        <Image src="/icons/module.svg" alt="module"  width={25} height={25} style={{margin:"auto"}} />
                       </Box>
                     }
                     title="Module:"
@@ -195,10 +195,10 @@ export default function CourseDetails() {
                           bgcolor: appColor.secondery,
                           borderRadius: 1,
                           alignContent:"center",
-                          justifyItems:"center"
+                          justifyItems:"center" 
                         }}
                       >
-                        <Image src="/icons/length.svg" alt="length"  width={20} height={25} />
+                        <Image src="/icons/length.svg" alt="length"  width={20} height={25} style={{margin:"auto"}} />
                       </Box>
                     }
                     title="Length:"
@@ -216,7 +216,7 @@ export default function CourseDetails() {
                           justifyItems:"center"
                         }}
                       >
-                        <Image src="/icons/verified_white.svg" alt="verified"  width={25} height={25} />
+                        <Image src="/icons/verified_white.svg" alt="verified"  width={25} height={25}  style={{margin:"auto"}}/>
                       </Box>
                     }
                     title="CME Points:"
